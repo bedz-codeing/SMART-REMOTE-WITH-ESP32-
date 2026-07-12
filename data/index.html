@@ -1,0 +1,27 @@
+<html>
+    <title>My Website</title>
+    <body>
+        <div id="buttons"></div>
+    </body>
+    <script>
+        function get_buttons()
+        {
+            fetch("/buttons")
+            .then(response => response.json())
+            .then(buttons => {
+            container = document.getElementById("buttons");
+            buttons.forEach(button => {
+                let b = document.createElement("button");
+                b.innerText = button.name;
+                b.onclick = function(){
+
+                fetch("/send?action=" + button.name);
+
+                }
+                container.appendChild(b);
+            });
+            });
+        }
+        get_buttons()
+    </script>
+</html>
